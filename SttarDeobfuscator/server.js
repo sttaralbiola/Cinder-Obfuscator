@@ -188,6 +188,7 @@ async function executeJob(job) {
 
   await new Promise((resolve) => {
     let child;
+    let hardTimer = null;
     let finished = false;
     let timedOut = false;
     const stdoutState = { buffer: '' };
@@ -196,7 +197,7 @@ async function executeJob(job) {
     function finish(code, signal, spawnError) {
       if (finished) return;
       finished = true;
-      clearTimeout(hardTimer);
+      if (hardTimer) clearTimeout(hardTimer);
       flushBuffer(job, stdoutState, 'stdout');
       flushBuffer(job, stderrState, 'stderr');
 
@@ -258,7 +259,7 @@ async function executeJob(job) {
     child.on('error', (error) => finish(null, null, error));
     child.on('close', (code, signal) => finish(code, signal, null));
 
-    const hardTimer = setTimeout(() => {
+    hardTimer = setTimeout(() => {
       timedOut = true;
       addLog(job, 'Server safety limit reached (20 minutes); stopping this run.', 'error');
       killProcessGroup(child, 'SIGTERM');
