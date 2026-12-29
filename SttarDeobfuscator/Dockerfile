@@ -64,7 +64,7 @@ RUN chmod +x /opt/luraph/bin/luau /opt/luraph/bin/luau-ast \
     && WINEPREFIX=/tmp/sttar-wine-build WINEDEBUG=-all /opt/luraph/bin/luau /tmp/sttar-luau-check.luau > /tmp/sttar-luau-check.out \
     && grep -q 'luau-runtime-ok' /tmp/sttar-luau-check.out \
     && WINEPREFIX=/tmp/sttar-wine-build WINEDEBUG=-all /opt/luraph/bin/luau-ast /tmp/sttar-luau-check.luau > /tmp/sttar-luau-ast-check.json \
-    && grep -q 'AstRoot' /tmp/sttar-luau-ast-check.json \
+    && grep -q '"root"' /tmp/sttar-luau-ast-check.json \
     && rm -rf /tmp/sttar-wine-build /tmp/sttar-luau-check.luau /tmp/sttar-luau-check.out /tmp/sttar-luau-ast-check.json
 
 WORKDIR /app
