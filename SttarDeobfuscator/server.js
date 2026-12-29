@@ -59,8 +59,7 @@ const upload = multer({
   limits: {
     fileSize: MAX_UPLOAD_BYTES,
     files: 1,
-    fields: 0,
-    parts: 1
+    fields: 0
   },
   fileFilter(req, file, callback) {
     const extension = path.extname(file.originalname || '').toLowerCase();
