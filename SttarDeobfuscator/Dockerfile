@@ -67,6 +67,15 @@ RUN chmod +x /opt/luraph/bin/luau /opt/luraph/bin/luau-ast \
     && grep -q '"root"' /tmp/sttar-luau-ast-check.json \
     && rm -rf /tmp/sttar-wine-build /tmp/sttar-luau-check.luau /tmp/sttar-luau-check.out /tmp/sttar-luau-ast-check.json
 
+# Exercise the Node + Python + Wine + Luau pipeline on the upstream 170 KB
+# Luraph v15.0 fixture before publishing the image.
+RUN WINEPREFIX=/tmp/sttar-engine-smoke WINEDEBUG=-all PYTHON_BIN=python3 \
+    node /opt/luraph/deob.js /opt/luraph/sample/5ae248d6527b5c01.lua \
+    --timeout 120 --budget 120 --max-runs 12 \
+    -o /tmp/sttar-engine-smoke.lua \
+    && test -s /tmp/sttar-engine-smoke.lua \
+    && rm -f /tmp/sttar-engine-smoke.lua
+
 WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund
