@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0f">
+  <meta name="description" content="Sttar Deobfuscator — upload a Lua script and inspect live Luraph deobfuscation output.">
+  <title>Sttar Deobfuscator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sttar Deobfuscator home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy">
+          <span class="brand-name">Sttar <strong>Deobfuscator</strong></span>
+          <span class="brand-caption">LUAU / SOURCE RECOVERY</span>
+        </span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection-dot"></span>
+        <span>ENGINE ONLINE</span>
+        <span class="version-pill">LURAPH V15</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SCRIPT ANALYSIS WORKSPACE</div>
+        <h1>Bring your code<br><span>back into focus.</span></h1>
+        <p class="intro-copy">Upload a protected Lua script and let the Luraph engine reconstruct its source. Follow the engine output as it works.</p>
+      </section>
+
+      <section class="workspace" aria-label="Deobfuscator workspace">
+        <section class="panel upload-panel">
+          <div class="panel-heading">
+            <div class="heading-left">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Upload script</h2>
+                <p>Choose one source file to process.</p>
+              </div>
+            </div>
+            <span class="heading-tag">INPUT</span>
+          </div>
+
+          <label class="drop-zone" id="drop-zone" for="script-file">
+            <input id="script-file" type="file" accept=".lua,.txt,text/plain" hidden>
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="drop-title">Drop your file here</span>
+            <span class="drop-subtitle">or tap to browse your device</span>
+            <span class="file-types"><b>.LUA</b><i></i><b>.TXT</b><i></i>UP TO 5 MB</span>
+          </label>
+
+          <div class="selected-file" id="selected-file" hidden>
+            <span class="file-badge">LUA</span>
+            <span class="file-details">
+              <strong id="file-name">script.lua</strong>
+              <small id="file-size">0 KB</small>
+            </span>
+            <span class="file-check" aria-label="File selected">✓</span>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-button" id="deobfuscate-button" type="button" disabled>
+              <span class="button-icon" aria-hidden="true">↗</span>
+              <span id="button-label">Deobfuscate</span>
+            </button>
+          </div>
+          <p class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span> Files are processed temporarily and removed after the job expires.</p>
+        </section>
+
+        <section class="panel monitor-panel" aria-label="Live engine status">
+          <div class="panel-heading monitor-heading">
+            <div class="heading-left">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Engine activity</h2>
+                <p>Live output from the deobfuscation process.</p>
+              </div>
+            </div>
+            <span class="status-pill idle" id="status-pill">IDLE</span>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-topline">
+              <span class="stage-label">CURRENT STAGE</span>
+              <span class="stage-indicator" id="stage-indicator"></span>
+            </div>
+            <div class="stage-name" id="stage-name">Waiting for a script</div>
+            <div class="activity-track" id="activity-track"><span></span></div>
+          </div>
+
+          <div class="console-head">
+            <span>PROCESS LOG</span>
+            <span class="console-live" id="console-live">● STANDBY</span>
+          </div>
+          <div class="console" id="console" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="console-empty">
+              <span class="terminal-mark">›_</span>
+              <span>Engine output will appear here when a job starts.</span>
+            </div>
+          </div>
+
+          <div class="result-card" id="result-card" hidden>
+            <div class="result-icon" aria-hidden="true">✓</div>
+            <div class="result-copy">
+              <strong>Deobfuscation complete</strong>
+              <span id="result-size">Output file is ready.</span>
+            </div>
+            <a class="download-link" id="download-link" href="#" download="deobfuscated.lua">Download .LUA <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <div class="error-card" id="error-card" hidden>
+            <div class="error-title"><span aria-hidden="true">!</span> Deobfuscation failed</div>
+            <pre id="error-message"></pre>
+          </div>
+        </section>
+      </section>
+
+      <section class="info-strip">
+        <div class="info-item">
+          <span class="info-symbol">⌁</span>
+          <span><strong>Live process logs</strong><small>Actual engine output</small></span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-symbol">⌘</span>
+          <span><strong>File output</strong><small>Download when complete</small></span>
+        </div>
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-symbol">◈</span>
+          <span><strong>Temporary processing</strong><small>Automatic cleanup</small></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>STTAR DEOBFUSCATOR <span class="footer-muted">· BUILT FOR LUAU</span></span>
+      <a href="https://github.com/caomod2077/Deobfuscator-Luraph-V15" target="_blank" rel="noreferrer">ENGINE SOURCE <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</body>
+</html>
